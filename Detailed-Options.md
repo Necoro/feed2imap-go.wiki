@@ -27,3 +27,11 @@ The executable must provide the feed content, and only it, on stdout.
 ### Examples
 * `url` is boring, fetch via wget: `["wget", "https://example.com/rss", "-O", "-"]`
 * Some filter script: `["./filter.sh"]`
+
+## `text-template` / `html-template`
+
+Templates are, by default, compiled into the `feed2imap-go` executable ([default HTML](https://github.com/Necoro/feed2imap-go/blob/master/internal/feed/template/html.tpl) / [default text](https://github.com/Necoro/feed2imap-go/blob/master/internal/feed/template/text.tpl)). It is possible however to specify custom template files to use in lieu of the default.
+
+The templates are written using Go's [template language](https://pkg.go.dev/text/template) and get passed an instance of `github.com/Necoro/feed2imap-go/internal/feed.Item` ([Docs](https://pkg.go.dev/github.com/Necoro/feed2imap-go/internal/feed#Item) / [Source](https://github.com/Necoro/feed2imap-go/blob/master/internal/feed/item.go#L23)). Additionally, a [couple of utility functions](https://github.com/Necoro/feed2imap-go/blob/master/internal/feed/template/funcs.go) is provided.
+
+When writing your own template, please take a look at the default templates for general structure and semantics. Using the `--dry-run` switch of `feed2imap-go`, you can validate that there won't be any compilation issues with your templates.
