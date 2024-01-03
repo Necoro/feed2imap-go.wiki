@@ -6,7 +6,7 @@ This page contains information about those options in the `config.yml` that cann
 
 `item-filter` allows to specify a filtering function that returns true when an item of a feed should be included. Use cases might be filtering by category or author.
 
-The function is stated in the **expr** DSL ([Language Definition](https://github.com/antonmedv/expr/blob/master/docs/Language-Definition.md)) and gets passed an instance of a `gofeed.Item` ([Docs](https://pkg.go.dev/github.com/mmcdole/gofeed?tab=doc#Item)) which provides all the fields necessary.
+The function is stated in the **expr** DSL ([Language Definition](https://github.com/expr-lang/expr/blob/master/docs/language-definition.md)) and gets passed an instance of a `gofeed.Item` ([Docs](https://pkg.go.dev/github.com/mmcdole/gofeed?tab=doc#Item)) which provides all the fields necessary.
 
 **NB:** This filter is applied _after_ parsing the feed and after gofeed has translated the myriads of XML tags into its simpler structure. If you really need XML content for filtering, you should write the filter script yourself and use [`exec`](#exec) instead of a URL.
 
